@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>福岡クリエイトチャレンジ 第3回 | 参加企業・協賛企業募集</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=Shippori+Mincho:wght@400;700;800&family=DM+Serif+Display:ital@0;1&family=Barlow+Condensed:wght@300;700;900&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0f0d0a;
+      --paper: #f5f0e8;
+      --cream: #ede8d8;
+      --rust: #b8471a;
+      --gold: #c9960e;
+      --forest: #2d4a2e;
+      --mist: #8a9b8c;
+      --warm-white: #faf7f0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Noto Serif JP', serif;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--ink);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(120px, 25vw, 320px);
+      color: rgba(255, 255, 255, 0.04);
+      white-space: nowrap;
+      letter-spacing: -0.04em;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .hero-noise {
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .hero-accent-line {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--rust), var(--gold), var(--forest));
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 80px 60px 80px 80px;
+      max-width: 1100px;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 300;
+      font-size: 13px;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-tagline {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(14px, 2vw, 18px);
+      letter-spacing: 0.15em;
+      color: var(--rust);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-family: 'Shippori Mincho', serif;
+      font-weight: 800;
+      font-size: clamp(38px, 7vw, 88px);
+      color: var(--warm-white);
+      line-height: 1.05;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-title span {
+      color: var(--gold);
+    }
+
+    .hero-subtitle {
+      font-family: 'DM Serif Display', serif;
+      font-style: italic;
+      font-size: clamp(20px, 3.5vw, 42px);
+      color: rgba(255, 255, 255, 0.3);
+      margin-bottom: 48px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-body {
+      font-size: 15px;
+      line-height: 1.9;
+      color: rgba(255, 255, 255, 0.65);
+      max-width: 580px;
+      margin-bottom: 56px;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--rust);
+      color: var(--warm-white);
+      padding: 18px 40px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.15em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gold);
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+    }
+
+    .hero-cta:hover::before {
+      transform: translateX(0);
+    }
+
+    .hero-cta span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-cta-arrow {
+      position: relative;
+      z-index: 1;
+      font-size: 20px;
+    }
+
+    .hero-bottom {
+      position: absolute;
+      bottom: 40px;
+      right: 60px;
+      text-align: right;
+    }
+
+    .hero-edition {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(80px, 15vw, 180px);
+      color: rgba(255, 255, 255, 0.06);
+      line-height: 1;
+      letter-spacing: -0.05em;
+    }
+
+    .hero-edition-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 300;
+      font-size: 12px;
+      letter-spacing: 0.3em;
+      color: rgba(255, 255, 255, 0.3);
+      text-transform: uppercase;
+    }
+
+    /* ── SCROLL INDICATOR ── */
+    .scroll-hint {
+      position: absolute;
+      bottom: 40px;
+      left: 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .scroll-hint span {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      color: rgba(255, 255, 255, 0.3);
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.3), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+
+      0%,
+      100% {
+        opacity: 0.3;
+      }
+
+      50% {
+        opacity: 1;
+      }
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 100px 60px;
+    }
+
+    .section-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 300;
+      font-size: 11px;
+      letter-spacing: 0.4em;
+      color: var(--rust);
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-label::before {
+      content: '';
+      display: inline-block;
+      width: 24px;
+      height: 1px;
+      background: var(--rust);
+    }
+
+    .section-title {
+      font-family: 'Shippori Mincho', serif;
+      font-weight: 800;
+      font-size: clamp(28px, 4.5vw, 54px);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    /* ── INTRO BAND ── */
+    .intro-band {
+      background: var(--forest);
+      color: var(--warm-white);
+      padding: 60px;
+      display: flex;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .intro-band-number {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 120px;
+      color: rgba(255, 255, 255, 0.1);
+      line-height: 1;
+      flex-shrink: 0;
+      letter-spacing: -0.05em;
+    }
+
+    .intro-band-text {
+      font-size: 17px;
+      line-height: 2;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .intro-band-text strong {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* ── STATS ── */
+    .stats-section {
+      background: var(--cream);
+      padding: 80px 60px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2px;
+      margin-top: 60px;
+      background: var(--ink);
+    }
+
+    .stat-card {
+      background: var(--warm-white);
+      padding: 48px 40px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s ease;
+    }
+
+    .stat-card:hover {
+      background: var(--ink);
+    }
+
+    .stat-card:hover .stat-number,
+    .stat-card:hover .stat-unit,
+    .stat-card:hover .stat-label {
+      color: var(--warm-white);
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 0;
+      background: var(--rust);
+      transition: height 0.4s ease;
+    }
+
+    .stat-card:hover::before {
+      height: 100%;
+    }
+
+    .stat-number {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 72px;
+      line-height: 1;
+      color: var(--ink);
+      letter-spacing: -0.03em;
+      transition: color 0.3s ease;
+    }
+
+    .stat-unit {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 24px;
+      font-weight: 300;
+      color: var(--rust);
+      transition: color 0.3s ease;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      line-height: 1.6;
+      color: rgba(0, 0, 0, 0.5);
+      margin-top: 12px;
+      transition: color 0.3s ease;
+    }
+
+    /* ── REASONS ── */
+    .reasons-section {
+      background: var(--warm-white);
+    }
+
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      margin-top: 60px;
+    }
+
+    .reason-card {
+      border-left: 3px solid var(--cream);
+      padding-left: 28px;
+      transition: border-color 0.3s ease;
+    }
+
+    .reason-card:hover {
+      border-left-color: var(--rust);
+    }
+
+    .reason-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 48px;
+      color: var(--cream);
+      line-height: 1;
+      margin-bottom: 12px;
+      letter-spacing: -0.03em;
+    }
+
+    .reason-title {
+      font-family: 'Shippori Mincho', serif;
+      font-weight: 700;
+      font-size: 19px;
+      margin-bottom: 12px;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .reason-body {
+      font-size: 14px;
+      line-height: 1.9;
+      color: rgba(0, 0, 0, 0.6);
+    }
+
+    /* ── HIGHLIGHT STRIP ── */
+    .highlight-strip {
+      background: var(--rust);
+      color: var(--warm-white);
+      padding: 56px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .highlight-strip::after {
+      content: 'FUKUOKA';
+      position: absolute;
+      right: -20px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 160px;
+      color: rgba(255, 255, 255, 0.08);
+      letter-spacing: -0.05em;
+      pointer-events: none;
+    }
+
+    .highlight-strip-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+    }
+
+    .highlight-strip-title {
+      font-family: 'Shippori Mincho', serif;
+      font-weight: 800;
+      font-size: clamp(22px, 3.5vw, 38px);
+      line-height: 1.4;
+      margin-bottom: 20px;
+    }
+
+    .highlight-strip-body {
+      font-size: 15px;
+      line-height: 1.9;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* ── VOICE ── */
+    .voice-section {
+      background: var(--ink);
+      color: var(--warm-white);
+      padding: 100px 60px;
+    }
+
+    .voice-section .section-label {
+      color: var(--gold);
+    }
+
+    .voice-section .section-label::before {
+      background: var(--gold);
+    }
+
+    .voice-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2px;
+      margin-top: 60px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .voice-card {
+      background: var(--ink);
+      padding: 40px 36px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      transition: background 0.3s ease;
+    }
+
+    .voice-card:hover {
+      background: #1a1815;
+    }
+
+    .voice-quote {
+      font-family: 'DM Serif Display', serif;
+      font-style: italic;
+      font-size: 15px;
+      line-height: 1.9;
+      color: rgba(255, 255, 255, 0.75);
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .voice-quote::before {
+      content: '"';
+      font-size: 80px;
+      color: var(--rust);
+      line-height: 1;
+      position: absolute;
+      top: -20px;
+      left: -8px;
+      opacity: 0.4;
+      font-style: normal;
+    }
+
+    .voice-author {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    /* ── VENUE ── */
+    .venue-section {
+      background: var(--cream);
+      padding: 100px 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .venue-tag {
+      display: inline-block;
+      background: var(--forest);
+      color: var(--warm-white);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.25em;
+      padding: 6px 16px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .venue-title {
+      font-family: 'Shippori Mincho', serif;
+      font-weight: 800;
+      font-size: clamp(24px, 3.5vw, 40px);
+      line-height: 1.3;
+      margin-bottom: 24px;
+    }
+
+    .venue-body {
+      font-size: 15px;
+      line-height: 2;
+      color: rgba(0, 0, 0, 0.65);
+      margin-bottom: 32px;
+    }
+
+    .venue-locations {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .venue-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 20px;
+      background: var(--warm-white);
+      border-left: 3px solid var(--forest);
+    }
+
+    .venue-icon {
+      font-size: 20px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .venue-item-text strong {
+      display: block;
+      font-family: 'Shippori Mincho', serif;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .venue-item-text span {
+      font-size: 13px;
+      color: rgba(0, 0, 0, 0.55);
+    }
+
+    .venue-visual {
+      position: relative;
+      height: 500px;
+      background: var(--ink);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 40px;
+    }
+
+    .venue-visual-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(160deg, var(--forest) 0%, rgba(45, 74, 46, 0.4) 40%, transparent 70%),
+        radial-gradient(ellipse at 70% 30%, rgba(201, 150, 14, 0.15) 0%, transparent 60%);
+    }
+
+    .venue-visual-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.08;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 30px, rgba(255, 255, 255, 0.3) 30px, rgba(255, 255, 255, 0.3) 31px),
+        repeating-linear-gradient(90deg, transparent, transparent 30px, rgba(255, 255, 255, 0.3) 30px, rgba(255, 255, 255, 0.3) 31px);
+    }
+
+    .venue-visual-text {
+      position: relative;
+      z-index: 2;
+    }
+
+    .venue-visual-title {
+      font-family: 'Shippori Mincho', serif;
+      font-weight: 800;
+      font-size: 32px;
+      color: var(--warm-white);
+      margin-bottom: 8px;
+    }
+
+    .venue-visual-sub {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.25em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    /* ── PRICE ── */
+    .price-section {
+      background: var(--warm-white);
+      padding: 100px 60px;
+    }
+
+    .price-card {
+      max-width: 680px;
+      margin: 60px auto 0;
+      border: 2px solid var(--ink);
+      position: relative;
+    }
+
+    .price-card-badge {
+      position: absolute;
+      top: -16px;
+      left: 40px;
+      background: var(--rust);
+      color: var(--warm-white);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.25em;
+      padding: 6px 20px;
+      text-transform: uppercase;
+    }
+
+    .price-card-body {
+      padding: 56px 48px;
+    }
+
+    .price-main {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .price-amount {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 88px;
+      line-height: 1;
+      color: var(--ink);
+      letter-spacing: -0.04em;
+    }
+
+    .price-unit {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 20px;
+      margin-bottom: 16px;
+      color: rgba(0, 0, 0, 0.5);
+    }
+
+    .price-note {
+      font-size: 13px;
+      color: rgba(0, 0, 0, 0.45);
+      margin-bottom: 40px;
+    }
+
+    .price-benefits {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .price-benefits li {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      font-size: 14px;
+      line-height: 1.7;
+      color: rgba(0, 0, 0, 0.7);
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--cream);
+    }
+
+    .price-benefits li::before {
+      content: '✓';
+      color: var(--forest);
+      font-weight: 700;
+      font-size: 15px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ── MOTIVATION BAND ── */
+    .motivation-band {
+      background: var(--forest);
+      color: var(--warm-white);
+      padding: 80px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .motivation-band::before {
+      content: '3rd';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 360px;
+      color: rgba(255, 255, 255, 0.04);
+      line-height: 1;
+      letter-spacing: -0.05em;
+      pointer-events: none;
+    }
+
+    .motivation-band-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .motivation-band-title {
+      font-family: 'Shippori Mincho', serif;
+      font-weight: 800;
+      font-size: clamp(24px, 4vw, 44px);
+      line-height: 1.4;
+      margin-bottom: 24px;
+    }
+
+    .motivation-band-title em {
+      color: var(--gold);
+      font-style: normal;
+    }
+
+    .motivation-band-body {
+      font-size: 15px;
+      line-height: 2;
+      color: rgba(255, 255, 255, 0.75);
+      margin-bottom: 48px;
+    }
+
+    /* ── CTA FINAL ── */
+    .cta-section {
+      background: var(--ink);
+      padding: 120px 60px;
+      text-align: center;
+      color: var(--warm-white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-bg-text {
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(80px, 20vw, 240px);
+      color: rgba(255, 255, 255, 0.03);
+      white-space: nowrap;
+      letter-spacing: -0.04em;
+      pointer-events: none;
+    }
+
+    .cta-title {
+      font-family: 'Shippori Mincho', serif;
+      font-weight: 800;
+      font-size: clamp(28px, 5vw, 60px);
+      line-height: 1.3;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-title span {
+      color: var(--gold);
+    }
+
+    .cta-body {
+      font-size: 15px;
+      line-height: 2;
+      color: rgba(255, 255, 255, 0.65);
+      max-width: 560px;
+      margin: 0 auto 48px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-btn-group {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--rust);
+      color: var(--warm-white);
+      padding: 20px 48px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold);
+      color: var(--ink);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: transparent;
+      color: var(--warm-white);
+      padding: 20px 48px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--warm-white);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 40px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-logo {
+      font-family: 'Shippori Mincho', serif;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--warm-white);
+    }
+
+    .footer-logo span {
+      color: var(--rust);
+    }
+
+    .footer-note {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      color: rgba(255, 255, 255, 0.3);
+      text-transform: uppercase;
+    }
+
+    /* ── PARTICIPATION SECTION ── */
+    .participation-section {
+      background: var(--warm-white);
+      padding: 100px 60px;
+    }
+
+    .limit-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--rust);
+      color: var(--warm-white);
+      padding: 10px 24px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+    }
+
+    .limit-badge::before {
+      content: '●';
+      font-size: 8px;
+      animation: blink 1.4s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.2;
+      }
+    }
+
+    .slots-display {
+      display: flex;
+      align-items: flex-end;
+      gap: 16px;
+      margin: 32px 0 40px;
+    }
+
+    .slots-number {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 120px;
+      line-height: 1;
+      color: var(--ink);
+      letter-spacing: -0.05em;
+    }
+
+    .slots-label {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: var(--ink);
+    }
+
+    .slots-label span {
+      display: block;
+      font-size: 14px;
+      font-weight: 400;
+      color: rgba(0, 0, 0, 0.45);
+      margin-top: 4px;
+    }
+
+    .kyushu-note {
+      background: var(--forest);
+      color: var(--warm-white);
+      padding: 24px 32px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 40px;
+      max-width: 640px;
+    }
+
+    .kyushu-note-icon {
+      font-size: 22px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .kyushu-note-text {
+      font-size: 14px;
+      line-height: 1.85;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .kyushu-note-text strong {
+      color: var(--gold);
+      display: block;
+      font-family: 'Shippori Mincho', serif;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .participation-benefits {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 48px;
+      max-width: 720px;
+    }
+
+    .participation-benefit {
+      padding: 20px 24px;
+      border: 1px solid var(--cream);
+      font-size: 13px;
+      line-height: 1.7;
+      color: rgba(0, 0, 0, 0.65);
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      transition: border-color 0.3s ease, background 0.3s ease;
+    }
+
+    .participation-benefit:hover {
+      border-color: var(--rust);
+      background: #fff8f5;
+    }
+
+    .participation-benefit::before {
+      content: '✓';
+      color: var(--rust);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* ── SPONSOR SECTION ── */
+    .sponsor-section {
+      background: var(--ink);
+      color: var(--warm-white);
+      padding: 100px 60px;
+    }
+
+    .sponsor-section .section-label {
+      color: var(--mist);
+    }
+
+    .sponsor-section .section-label::before {
+      background: var(--mist);
+    }
+
+    .sponsor-types {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      background: rgba(255, 255, 255, 0.05);
+      margin-top: 56px;
+    }
+
+    .sponsor-type-card {
+      background: var(--ink);
+      padding: 48px 40px;
+      transition: background 0.3s ease;
+    }
+
+    .sponsor-type-card:hover {
+      background: #1a1815;
+    }
+
+    .sponsor-type-tag {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .sponsor-type-title {
+      font-family: 'Shippori Mincho', serif;
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--warm-white);
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+
+    .sponsor-type-body {
+      font-size: 14px;
+      line-height: 1.9;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .sponsor-note {
+      margin-top: 48px;
+      padding: 32px 40px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 14px;
+      line-height: 1.9;
+      color: rgba(255, 255, 255, 0.5);
+      max-width: 680px;
+    }
+
+    .sponsor-note strong {
+      color: var(--gold);
+    }
+
+    @media (max-width: 768px) {
+      .participation-benefits {
+        grid-template-columns: 1fr;
+      }
+
+      .sponsor-types {
+        grid-template-columns: 1fr;
+      }
+
+      .participation-section {
+        padding: 60px 24px;
+      }
+
+      .sponsor-section {
+        padding: 60px 24px;
+      }
+
+      .slots-number {
+        font-size: 80px;
+      }
+    }
+
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: var(--rust);
+      margin: 24px 0 40px;
+    }
+
+    /* ── ANIMATIONS ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      section {
+        padding: 60px 24px;
+      }
+
+      .hero-content {
+        padding: 60px 24px 80px;
+      }
+
+      .intro-band {
+        flex-direction: column;
+        padding: 48px 24px;
+        gap: 24px;
+      }
+
+      .intro-band-number {
+        font-size: 80px;
+      }
+
+      .stats-section,
+      .price-section {
+        padding: 60px 24px;
+      }
+
+      .venue-section {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 60px 24px;
+      }
+
+      .venue-visual {
+        height: 280px;
+      }
+
+      .hero-bottom {
+        display: none;
+      }
+
+      .scroll-hint {
+        display: none;
+      }
+
+      footer {
+        padding: 32px 24px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .highlight-strip {
+        padding: 48px 24px;
+      }
+
+      .voice-section,
+      .motivation-band,
+      .cta-section {
+        padding: 60px 24px;
+      }
+
+      .price-card-body {
+        padding: 48px 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-noise"></div>
+    <div class="hero-accent-line"></div>
+    <div class="hero-bg-text">CREATE</div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">Fukuoka Create Challenge — Vol.3</div>
+      <div class="hero-tagline">参加企業 限定8社 ＆ 協賛企業 募集中</div>
+      <h1 class="hero-title">結果が<span>出る</span><br>学生イベントが<br>帰ってくる。</h1>
+      <div class="hero-subtitle">The third chapter begins.</div>
+      <p class="hero-body">
+        過去2回の開催で、内定者・長期インターン・エントリーを複数輩出。
+        SNS映えでなく、本物の出会いと成長を。<br>
+        福岡クリエイトチャレンジ第3回は、今までで最も熱い回になります。
+      </p>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;">
+        <a href="#participation" class="hero-cta">
+          <span>参加企業枠を確認する</span>
+          <span class="hero-cta-arrow">→</span>
+        </a>
+        <a href="#sponsor" class="hero-cta" style="background:transparent;border:1px solid rgba(255,255,255,0.3);">
+          <span>協賛について見る</span>
+          <span class="hero-cta-arrow">→</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="scroll-hint">
+      <div class="scroll-line"></div>
+      <span>scroll</span>
+    </div>
+
+    <div class="hero-bottom">
+      <div class="hero-edition">3rd</div>
+      <div class="hero-edition-label">Third Edition · 2025</div>
+    </div>
+  </section>
+
+  <!-- INTRO BAND -->
+  <div class="intro-band">
+    <div class="intro-band-number">02</div>
+    <p class="intro-band-text">
+      過去2回の開催実績。参加費は<strong>50万円以下</strong>でありながら、<strong>内定者・長期インターン・企業へのエントリー</strong>が複数生まれたイベントです。
+      半年間の伴走支援を通じ、参加企業間のコラボレーションも自然発生。
+      数字がすべてを語っています。
+    </p>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-section">
+    <div class="section-label">実績 / Track Record</div>
+    <h2 class="section-title">数字で見る、<br>福岡クリエイトチャレンジ。</h2>
+
+    <div class="stats-grid">
+      <div class="stat-card fade-in">
+        <div class="stat-number">2<span class="stat-unit">回</span></div>
+        <div class="stat-label">過去の開催実績。第3回は、さらに進化した形で開催予定。</div>
+      </div>
+      <div class="stat-card fade-in">
+        <div class="stat-number">50<span class="stat-unit">万以下</span></div>
+        <div class="stat-label">参加費の上限。コストパフォーマンスの高さが最大の特徴。</div>
+      </div>
+      <div class="stat-card fade-in">
+        <div class="stat-number">複数<span class="stat-unit">名</span></div>
+        <div class="stat-label">参加企業に生まれた内定者・長期インターン・エントリー数。</div>
+      </div>
+      <div class="stat-card fade-in">
+        <div class="stat-number">6<span class="stat-unit">ヶ月</span></div>
+        <div class="stat-label">伴走支援の期間。企業と学生、企業と企業の関係が深まる。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REASONS -->
+  <section class="reasons-section">
+    <div class="section-label">なぜ参加するのか / Why Join</div>
+    <h2 class="section-title">他のイベントとは<br>違う、6つの理由。</h2>
+    <div class="divider"></div>
+
+    <div class="reasons-grid">
+      <div class="reason-card fade-in">
+        <div class="reason-num">01</div>
+        <div class="reason-title">マイナビに埋もれない、<br>地元の出会い。</div>
+        <p class="reason-body">大手就活サービスでは目立ちにくい地方の中小企業でも、地元志向の意欲ある学生と直接出会える場。福岡・九州の地場企業にとって最高の母集団形成の機会です。</p>
+      </div>
+      <div class="reason-card fade-in">
+        <div class="reason-num">02</div>
+        <div class="reason-title">意識が高すぎない、<br>本物の学生。</div>
+        <p class="reason-body">SNS映えを過度に意識していないため、地に足のついた学生が多数参加。本当に地元で働きたい、成長したいと考える学生と真剣に向き合える環境です。</p>
+      </div>
+      <div class="reason-card fade-in">
+        <div class="reason-num">03</div>
+        <div class="reason-title">半年間の伴走で、<br>企業コラボが生まれる。</div>
+        <p class="reason-body">単発イベントではなく、半年間の継続的な関わりの中で、参加企業同士のコラボレーションが自然発生。採用だけでなく、ビジネス創出の場にもなっています。</p>
+      </div>
+      <div class="reason-card fade-in">
+        <div class="reason-num">04</div>
+        <div class="reason-title">豪華ゲストが、<br>従業員に学びをもたらす。</div>
+        <p class="reason-body">各回に豪華ゲストを招聘。参加する企業担当者にとっても、自身の成長と学びの場に。採用コスト以上のリターンを生む投資として機能しています。</p>
+      </div>
+      <div class="reason-card fade-in">
+        <div class="reason-num">05</div>
+        <div class="reason-title">第3回は、史上最高に<br>モチベーションが高い。</div>
+        <p class="reason-body">昨年参加した実行委員が全員継続参加。運営側の熱量が例年以上に高く、仕掛けも規模も過去最大。今年こそが最も盛り上がる回となります。</p>
+      </div>
+      <div class="reason-card fade-in">
+        <div class="reason-num">06</div>
+        <div class="reason-title">福岡・九州の<br>地方創生に貢献する。</div>
+        <p class="reason-body">地元を盛り上げたい学生の良質な母集団を形成し、福岡・九州の地方創生に真剣に取り組む。参加すること自体が、地域への貢献につながります。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HIGHLIGHT STRIP -->
+  <div class="highlight-strip">
+    <div class="highlight-strip-inner">
+      <h3 class="highlight-strip-title">「質実剛健」──<br>飾りのない、結果で語るイベント。</h3>
+      <p class="highlight-strip-body">
+        インスタ映えでもなく、肩書きだけの豪華さでもなく。<br>
+        参加した企業に、本当に採用と成長の結果をもたらすことだけを考えてきた2年間。
+        その積み重ねが、第3回の確かな土台になっています。
+      </p>
+    </div>
+  </div>
+
+  <!-- VOICE -->
+  <section class="voice-section">
+    <div class="section-label">参加の声 / Voices</div>
+    <h2 class="section-title" style="color: var(--warm-white);">参加企業・学生の声。</h2>
+    <div class="divider" style="background: var(--gold);"></div>
+
+    <div class="voice-cards">
+      <div class="voice-card fade-in">
+        <p class="voice-quote">大手の就活サービスではなかなか出会えない、本当に地元で活躍したいと思っている学生と直接話せる場所でした。</p>
+        <div class="voice-author">参加企業 — 採用担当者</div>
+      </div>
+      <div class="voice-card fade-in">
+        <p class="voice-quote">半年間で一緒に関わった他の企業さんと、まさかのコラボ案件が生まれました。採用以上の価値がありました。</p>
+        <div class="voice-author">参加企業 — 代表</div>
+      </div>
+      <div class="voice-card fade-in">
+        <p class="voice-quote">福岡で就職したいと思っていたけど、どの企業を選べばいいか分からなかった。ここで出会った会社に内定をいただきました。</p>
+        <div class="voice-author">参加学生 — 27卒予定</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VENUE -->
+  <section class="venue-section">
+    <div>
+      <div class="venue-tag">開催場所</div>
+      <h2 class="venue-title">ロケーションも、<br>本物を選ぶ。</h2>
+      <p class="venue-body">
+        本会場は西南学院大学を予定。夏から秋にかけての合宿は、宗像の人気宿泊施設・岡八さんで今年も開催予定です。
+        特別な環境が、学生と企業の本音の対話を引き出します。
+      </p>
+      <div class="venue-locations">
+        <div class="venue-item">
+          <div class="venue-icon">🏛</div>
+          <div class="venue-item-text">
+            <strong>西南学院大学（予定）</strong>
+            <span>メイン会場 / 福岡市早良区</span>
+          </div>
+        </div>
+        <div class="venue-item">
+          <div class="venue-icon">🏕</div>
+          <div class="venue-item-text">
+            <strong>岡八（宗像）</strong>
+            <span>夏〜秋の合宿 / 宗像市の人気宿泊施設</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="venue-visual">
+      <div class="venue-visual-bg"></div>
+      <div class="venue-visual-pattern"></div>
+      <div class="venue-visual-text">
+        <div class="venue-visual-title">福岡 × 宗像</div>
+        <div class="venue-visual-sub">Fukuoka · Munakata · 2025</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOTIVATION BAND -->
+  <div class="motivation-band">
+    <div class="motivation-band-inner fade-in">
+      <h2 class="motivation-band-title">
+        昨年の実行委員が<em>全員残った</em>。<br>
+        これが、第3回に賭ける<em>熱量の証明</em>。
+      </h2>
+      <p class="motivation-band-body">
+        通常、学生イベントは運営メンバーの入れ替わりが激しいもの。
+        しかし今回は、前回の実行委員が全員継続参加を表明しています。
+        経験と情熱が引き継がれた第3回は、これまでで最も完成度の高い回になります。
+      </p>
+    </div>
+  </div>
+
+  <!-- PARTICIPATION -->
+  <section class="participation-section" id="participation">
+    <div class="limit-badge">参加企業枠 限定8社</div>
+    <div class="section-label">参加企業募集 / Join as Partner</div>
+    <h2 class="section-title">学生と半年間、<br>本気で向き合う8社へ。</h2>
+
+    <div class="slots-display">
+      <div class="slots-number">8</div>
+      <div class="slots-label">
+        社限定
+        <span>参加企業枠は毎回埋まります。お早めにご検討ください。</span>
+      </div>
+    </div>
+
+    <div class="kyushu-note fade-in">
+      <div class="kyushu-note-icon">🗾</div>
+      <div class="kyushu-note-text">
+        <strong>福岡県外の企業様も参加できます。</strong>
+        このイベントのコンセプトは「福岡の学生が九州を盛り上げる」こと。
+        九州各地や全国の企業様が、地元志向の福岡学生と出会える場として、
+        県外企業の参加も大歓迎しています。
+      </div>
+    </div>
+
+    <div class="participation-benefits fade-in">
+      <div class="participation-benefit">半年間の継続的な伴走支援（単発イベントではない）</div>
+      <div class="participation-benefit">内定・長期インターン・エントリー創出の実績</div>
+      <div class="participation-benefit">地元志向で意欲ある学生との直接対話</div>
+      <div class="participation-benefit">参加企業8社間のコラボレーション機会</div>
+      <div class="participation-benefit">豪華ゲストセッションへの参加（従業員の成長）</div>
+      <div class="participation-benefit">西南学院大学メイン会場 + 宗像・岡八合宿</div>
+      <div class="participation-benefit">マイナビ等では出会えない母集団へのアクセス</div>
+      <div class="participation-benefit">福岡・九州の地方創生への貢献とブランディング</div>
+    </div>
+
+    <div style="margin-top:48px;padding:32px 36px;background:var(--cream);max-width:680px;" class="fade-in">
+      <div
+        style="font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:0.3em;color:var(--rust);text-transform:uppercase;margin-bottom:12px;">
+        参加費 / Investment</div>
+      <div style="display:flex;align-items:flex-end;gap:8px;">
+        <span
+          style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:64px;line-height:1;letter-spacing:-0.04em;">50</span>
+        <span
+          style="font-family:'Shippori Mincho',serif;font-size:18px;margin-bottom:12px;color:rgba(0,0,0,0.6);">万円以下</span>
+      </div>
+      <p style="font-size:13px;color:rgba(0,0,0,0.45);margin-top:8px;">※ 詳細はお問い合わせください。参加形式により異なります。</p>
+    </div>
+  </section>
+
+  <!-- SPONSOR -->
+  <section class="sponsor-section" id="sponsor">
+    <div class="section-label">協賛企業募集 / Become a Sponsor</div>
+    <h2 class="section-title" style="color:var(--warm-white);">直接参加しなくても、<br>一緒に盛り上げられる。</h2>
+
+    <div class="sponsor-types">
+      <div class="sponsor-type-card fade-in">
+        <div class="sponsor-type-tag">参加企業</div>
+        <div class="sponsor-type-title">学生と半年間、<br>深く関わりたい企業へ</div>
+        <p class="sponsor-type-body">
+          限定8社の枠で学生と継続的に関わる「参加企業」。採用・コラボ・成長など、最も多くのリターンが期待できる形式です。
+          福岡県外の企業様も参加可能。
+        </p>
+      </div>
+      <div class="sponsor-type-card fade-in">
+        <div class="sponsor-type-tag">協賛企業</div>
+        <div class="sponsor-type-title">イベントを応援し、<br>ブランドを届けたい企業へ</div>
+        <p class="sponsor-type-body">
+          直接参加は難しいが、福岡・九州の学生や地方創生の取り組みを支援したい企業様のための協賛プランもご用意しています。ロゴ掲出・資料配布など各種メニューをご相談ください。
+        </p>
+      </div>
+    </div>
+
+    <div class="sponsor-note fade-in">
+      <strong>協賛をご検討の企業様へ</strong><br>
+      イベントへの協賛を通じて、意欲ある地元学生や参加企業へのリーチが可能です。
+      福岡・九州の地方創生に関心のある企業様からのご連絡をお待ちしています。
+      協賛内容・費用はご要望に応じて個別にご相談いたします。
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="cta-section" id="contact">
+    <div class="cta-bg-text">JOIN US</div>
+    <h2 class="cta-title">
+      九州の未来を、<br>一緒に<span>つくりませんか。</span>
+    </h2>
+    <p class="cta-body">
+      参加企業枠（限定8社）・協賛のいずれも、まずはお気軽にお問い合わせください。
+      詳細資料のご送付・個別説明会のご案内をいたします。<br>
+      <span style="font-size:13px;color:rgba(255,255,255,0.4);display:block;margin-top:12px;">※
+        福岡県外の企業様の参加企業枠へのお申し込みも歓迎しています。</span>
+    </p>
+    <div class="cta-btn-group">
+      <a href="mailto:create.challenge.2024@gmail.com" class="btn-primary">
+        参加企業・協賛について問い合わせる →
+      </a>
+      <a href="./2026年度企画書.pdf" class="btn-secondary" target="_blank" rel="noopener noreferrer">
+        資料をダウンロード
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">福岡クリエイト<span>チャレンジ</span></div>
+    <div class="footer-note">Fukuoka Create Challenge Vol.3 · 2025 · All Rights Reserved</div>
+  </footer>
+
+  <script>
+    // Scroll animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Stagger stat cards
+    document.querySelectorAll('.stat-card').forEach((card, i) => {
+      card.style.transitionDelay = `${i * 80}ms`;
+    });
+  </script>
+</body>
+
+</html>
